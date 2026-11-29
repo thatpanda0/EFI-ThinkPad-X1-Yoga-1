@@ -31,12 +31,14 @@ It should take more or less than 40-60 seconds to boot (looking into this issue)
 ## Not tested / Partial
 
 - Ports (not tested): Mini DisplayPort, SD card slot
+- Sleeping (working on it)
 
 ## Does not work
 
 - Fingerprint reader (will never be added)
 - Continuity features/AirDrop (AirportItlwm and hardware limitation)
-- Sleeping (I just disabled sleep)
+- Battery management due to my laptop not having an internal battery
+     * Re-enable SMCBatteryManager, ECEnabler.kext in config.plist manually if you do
 
 
 ## My WiFi doesn't work
