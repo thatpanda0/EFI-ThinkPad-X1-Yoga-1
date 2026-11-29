@@ -8,47 +8,43 @@ It should take more or less than 40-60 seconds to boot (looking into this issue)
 
 ## Working
 
-- Audio
-- Displays 
-    * Comes with a LOT of color profiles
-    * No HiDPI support
-    * Everything else *should* work properly
+- CPU, iGPU, RAM
+    * Using i5-6300U @ 2.4 GHz
+    * Intel HD Graphics 520, spoofed as UHD Graphics 620
+    * 8 (2x4)GB LPDDR3 1867 MHz RAM
+- Displays
+    * No HiDPI support, 2560x1440 @ 60Hz LED
 - Keyboard
-    * Fn key works ONLY with Fn + F[number] key
-- Touchpad (and buttons)
-- TrackPoint (very slow)
+    * Win maps to CMD, Alt maps to OPTION
+- Touchpad, TrackPoint (low sensitivity)
+    * Zooming out with 2 fingers does NOT work on Touchpad
 - *MOST* ports
-    * USB 2.0 on all USB-A ports work
-    * HDMI works
-    * Headphone jack works
-    * Audio buttons, power key works
-    * Charging works (duh)
 - Bluetooth (with AirportItlwm spoof)
 - WiFi (with AirportItlwm spoof)
-- Touchscreen AND ThinkPad Pen Pro!
-    * ThinkPad Pen Pro has button support I *think*?
+    * As Intel Dual Band Wireless-AC 8260
+- Audio
+    * Boot chime! Enable manually by turning ``StartupMute`` to 00 in config.plist
+    * As HD Audio, Conexant CX11852
+- Touchscreen, Stylus
+    * ThinkPad Pen Pro has button support sometimes
+- Sleep (see ``sleep.md``)
 
-## Not tested / Partial
+## Not tested
 
 - Ports (not tested): Mini DisplayPort, SD card slot
-- Sleeping (working on it)
 
 ## Does not work
 
-- Fingerprint reader (will never be added)
+- Fingerprint reader
 - Continuity features/AirDrop (AirportItlwm and hardware limitation)
-- Battery management due to my laptop not having an internal battery
-     * Re-enable SMCBatteryManager, ECEnabler.kext in config.plist manually if you do
+- Battery management
+     * Re-enable SMCBatteryManager, ECEnabler.kext in config.plist manually
 
 
 ## My WiFi doesn't work
 
-This is expected; WiFi will NOT work out of the box because we require root patches (from OCLP).  
+~~Womp womp just use ```itlwm``` instead of ```AirportItlwm```~~ (viable but HeliPort is not included here see https://openintelwireless.github.io/HeliPort/)
 
-~~Womp womp just use ```itlwm``` instead of ```AirportItlwm```~~ (this is actually viable but HeliPort is not included here see https://openintelwireless.github.io/HeliPort/)
+See guide: https://github.com/randomappleboi/Native-Wifi-for-Hackintoshes-with-Intel-Wireless-cards-on-macOS-sequoia
 
-*Every time* you upgrade, incrementally or not (this EFI does not support macOS Tahoe yet) follow this guide:
-
-https://github.com/randomappleboi/Native-Wifi-for-Hackintoshes-with-Intel-Wireless-cards-on-macOS-sequoia
-
-Alternatively, check usage.md in the Post-Install Patching > WiFi and Bluetooth section. .
+Alternatively, check usage.md in the Post-Install Patching > WiFi and Bluetooth section.
