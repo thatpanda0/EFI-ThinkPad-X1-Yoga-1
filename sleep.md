@@ -47,6 +47,19 @@ Currently in use:
  disksleep            10
 ```
 
+## WiFi and Bluetooth status
+
+For the current branch using spoofing as Broadcom cards, WiFi and Bluetooth should work fine. There are some issues with WiFi occasionally dropping, but they occur mostly at random and I may look into them. 
+
+However, for the branch using laobamac/itlwm, **WiFi and Bluetooth are completely fried**. They will deterministically fail upon waking up from sleep, and Bluetooth fails frequently for no reason. I currently have the patch
+
+```
+-btlfxallowanyaddr -btlfxboardid msgbuf=1048576
+```
+
+set in boot-args along with the standard ones, which helps Bluetooth issues a bit. Generally, however, do NOT use the branch with laobamac/itlwm, it is very unstable. 
+
+
 ## Fix history (ignore unless curious)
 
 Initially I believed that sleep was broken due to some kext being wrong, so I disabled Sinetek-rtsx.kext since I don't use the microSD card reader anyways. However, that was not the fix. 
