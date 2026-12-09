@@ -58,6 +58,7 @@ However, for the branch using laobamac/itlwm, **WiFi and Bluetooth are completel
 ```
 
 set in boot-args along with the standard ones, which helps Bluetooth issues a bit. Generally, however, do NOT use the branch with laobamac/itlwm, it is very unstable. 
+I have replaced IntelBluetoothFirmware and other Bluetooth kexts with IntelBTUnified.kext from (https://github.com/macintelk/IntelBTUnified/). It currently appears to work but is extremely questionable and I 100% would not use this as a daily driver.
 
 
 ## Fix history (ignore unless curious)
