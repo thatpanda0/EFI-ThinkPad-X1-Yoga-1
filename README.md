@@ -1,10 +1,7 @@
-# Hackintosh EFI Dump | Sequoia 15.7.3 on ThinkPad X1 Yoga-1st
+# Hackintosh EFI Dump | Sequoia 15.7.3 on ThinkPad X1 Yoga 1
 
-### NOTE: You WILL need a USB drive with ~32GB storage, AND a second computer (with internet) to fix WiFi issues. WiFi does NOT work out of the box.
-
----
-This repo should contain all EFI (using OpenCore 1.0.6) for booting macOS.  
-It should take more or less than 40-60 seconds to boot (looking into this issue) and has support for most things:
+This repo should contain all EFI files (using OpenCore 1.0.6) for booting macOS, and WiFi is now integrated!
+It should take ~40-60 seconds to bootand has support for most hardware:
 
 ## Working
 
@@ -19,9 +16,8 @@ It should take more or less than 40-60 seconds to boot (looking into this issue)
 - Touchpad, TrackPoint (low sensitivity)
     * Zooming out with 2 fingers does NOT work on Touchpad
 - *MOST* ports
-- Bluetooth (with AirportItlwm spoof)
-- WiFi (with AirportItlwm spoof)
-    * As Intel Dual Band Wireless-AC 8260
+- Bluetooth (IntelBTUnified.kext)
+- WiFi (laobamac/Airportitlwm)
 - Audio
     * Boot chime! Enable manually by turning ``StartupMute`` to 00 in config.plist
     * As HD Audio, Conexant CX11852
@@ -41,10 +37,3 @@ It should take more or less than 40-60 seconds to boot (looking into this issue)
      * Re-enable SMCBatteryManager, ECEnabler.kext in config.plist manually
 
 
-## My WiFi doesn't work
-
-~~Womp womp just use ```itlwm``` instead of ```AirportItlwm```~~ (viable but HeliPort is not included here see https://openintelwireless.github.io/HeliPort/)
-
-See guide: https://github.com/randomappleboi/Native-Wifi-for-Hackintoshes-with-Intel-Wireless-cards-on-macOS-sequoia
-
-Alternatively, check usage.md in the Post-Install Patching > WiFi and Bluetooth section.
